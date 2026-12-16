@@ -1,0 +1,39 @@
+---
+import Pic from "../Pic.astro";
+import { phone } from "../../data/site";
+const p = phone("Гольф");
+---
+<section id="golf" class="section light golf" aria-labelledby="golf-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="golf-title" class="h2">гольф</h2>
+      <p class="lead muted">Поле, тренувальні зони й академія в одному місці — і для досвідчених гравців, і для новачків, які вперше беруть ключку.</p>
+    </div>
+  </div>
+  <div class="band" data-reveal>
+    <Pic name="golf" alt="Гольф-поле Equides Club: грін і бункер на схилі, ліс на горизонті" sizes="100vw" />
+  </div>
+  <div class="wrap svc">
+    <div class="svc__main">
+      <div class="golf__num">
+        <span class="display" data-v="18" aria-hidden="true"></span>
+        <p class="h3">лунок на офіційно сертифікованому полі</p>
+      </div>
+      <p class="muted mt-3">Поле прокладене на схилах і ярах з перепадами висот. Доступна оренда нових двомісних гольф-карів.</p>
+      <div class="speed" aria-label="Швидкість грінів від 9,0 до 10,5">
+        <p class="note">Швидкі гріни: 9,0–10,5</p>
+        <div class="speed__bar" aria-hidden="true"><span></span></div>
+        <div class="speed__scale" aria-hidden="true"><span data-v="6"></span><span data-v="8"></span><span data-v="10"></span><span data-v="12"></span></div>
+      </div>
+    </div>
+    <div class="svc__side">
+      <ul class="facts">
+        <li><strong>Тренувальна зона</strong> — драйвінг-рейндж, зони для патингу й чипінгу, академічне поле для початківців</li>
+        <li><strong>Гольф-академія</strong> — курси й індивідуальні заняття з тренерами для дорослих і дітей</li>
+        <li><strong>У міжсезоння</strong> — тренування на симуляторі TrackMan</li>
+        <li><strong>Корпоративні події</strong> на території клубу — програму складає команда гольф-центру</li>
+      </ul>
+      <p class="contact-line mt-3"><span>Гольф-центр · Тел.:</span> <a href={`tel:${p.tel}`}>{p.display}</a></p>
+    </div>
+  </div>
+</section>

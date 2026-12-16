@@ -1,0 +1,59 @@
+---
+import Pic from "../Pic.astro";
+import FutureLink from "../FutureLink.astro";
+import { STAY, SALES, TELEGRAM, PRICE_NOTE } from "../../data/site";
+---
+<section id="stay" class="section light" aria-labelledby="stay-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="stay-title" class="h2">де зупинитися</h2>
+      <p class="lead muted">Два готелі й будинки біля води. Ціни за добу — будній день і вихідний.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Тип проживання">
+      {STAY.map((s, i) => (
+        <button class="tab" role="tab" id={`tab-${s.id}`} aria-controls={`panel-${s.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} type="button">{s.tab}</button>
+      ))}
+    </div>
+
+    {STAY.map((s) => (
+      <div class="stay-panel" id={`panel-${s.id}`} role="tabpanel" aria-labelledby={`tab-${s.id}`} data-rec="R-004,GA-R004,MA-R005">
+        <div class="stay-panel__media">
+          {s.img ? (
+            <Pic name={s.img as "room-chalet"} alt={s.imgAlt} sizes="(min-width: 1024px) 56vw, 100vw" />
+          ) : (
+            <div class="stay-panel__type">
+              <p class="display" data-v="3*" aria-hidden="true">Riders </p>
+              <p>Тризірковий готель на території клубу, поруч — манеж, озеро й ресторан.</p>
+              <ul class="type-rates" aria-hidden="true">
+                {s.rates.map((r) => <li><span>{r.name}</span><span class="price">від {r.weekday} грн</span></li>)}
+                <li><span>Заїзд · виїзд</span><span>14:00 · 12:00</span></li>
+              </ul>
+            </div>
+          )}
+        </div>
+        <div class="stay-panel__info">
+          <h3 class="h3">{s.title}</h3>
+          <p class="muted">{s.lead}</p>
+          <ul class="rates">
+            {s.rates.map((r) => (
+              <li>
+                <span class="rates__name">{r.name}</span>
+                <span class="rates__val">
+                  <span class="price">від {r.weekday} грн</span>
+                  {r.weekend && <small>вихідні — від {r.weekend} грн</small>}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p class="note">{PRICE_NOTE} Заїзд о 14:00, виїзд до 12:00.</p>
+          <div class="stay-cta" data-rec="R-001,GA-R003,MA-R004">
+            <a class="btn btn--ink" href={`tel:${SALES.tel}`}>Запитати дати: {SALES.display}</a>
+            <a class="link arrow" href={TELEGRAM} target="_blank" rel="noopener">Або напишіть у Telegram</a>
+            <FutureLink note="З'явиться в повній версії сайту">Онлайн-бронювання</FutureLink>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

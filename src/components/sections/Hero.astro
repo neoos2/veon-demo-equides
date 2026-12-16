@@ -1,0 +1,23 @@
+---
+import Pic from "../Pic.astro";
+import { SALES, TELEGRAM, ADDRESS, ADDRESS_NOTE, MAPS_URL } from "../../data/site";
+---
+<section id="hero" class="hero dark" data-rec="R-003,R-009,GA-R006,MA-R006,SE-R002" aria-labelledby="hero-title">
+  <div class="wrap grid">
+    <h1 id="hero-title" class="h1 hero__title">Equides Club — заміський клуб біля джерельного озера, 15 км від Хрещатика</h1>
+    <div class="hero__body">
+      <p class="lead">Готелі Chalet Equides і Riders, будинки на березі озера, SPA, кінний клуб і гольф — на одній території в Лісниках.</p>
+      <div class="hero__actions" data-rec="R-001,GA-R003,MA-R004">
+        <a class="btn btn--sand" href={`tel:${SALES.tel}`}>Забронювати: {SALES.display}</a>
+        <a class="link arrow" href={TELEGRAM} target="_blank" rel="noopener">Написати в Telegram</a>
+      </div>
+    </div>
+    <figure class="hero__figure">
+      <Pic name="hero" priority alt="Готель Chalet Equides з висоти: будівля з коричневими дахами серед лісу, тераса й паркінг" sizes="(min-width: 1024px) 66vw, 100vw" />
+    </figure>
+    <div class="hero__caption">
+      <p><strong>{ADDRESS}</strong><br />{ADDRESS_NOTE}</p>
+      <a class="link arrow" href={MAPS_URL} target="_blank" rel="noopener">Маршрут у Google Maps</a>
+    </div>
+  </div>
+</section>

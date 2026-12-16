@@ -1,0 +1,41 @@
+---
+import Pic from "../Pic.astro";
+import FutureLink from "../FutureLink.astro";
+import { phone, SALES } from "../../data/site";
+const r = phone("Ресторан");
+---
+<section id="leisure" class="section dark" aria-labelledby="leisure-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="leisure-title" class="h2">ресторан і дозвілля</h2>
+      <p class="lead muted">Вечеря, корт, тир і простір для дітей — на тій самій території, що й номер.</p>
+    </div>
+    <div class="mosaic" data-reveal>
+      <article class="tile tile--rest">
+        <Pic name="restaurant" alt="Зала ресторану Chalet Equides: круглі столи, крісла гірчичного кольору, ліпнина на стелі" sizes="(min-width: 1024px) 413px, (min-width: 768px) 40vw, 100vw" />
+        <h3 class="h3">Ресторан Chalet Equides</h3>
+        <p class="muted">Банкетна зала з каміном і окрема зала з круглим столом для приватних подій. Сніданки, обіди, вечері та коктейльна карта.</p>
+        <p class="contact-line"><span>Тел.:</span> <a href={`tel:${r.tel}`}>{r.display}</a></p>
+      </article>
+      <article class="tile tile--padel">
+        <Pic name="padel" alt="Ракетка для падел-тенісу і м'ячі на корті за сіткою" sizes="(min-width: 768px) 55vw, 100vw" />
+        <h3 class="h3">Корти для падел-тенісу</h3>
+        <p class="muted">Сучасні корти на території комплексу. Час гри — через відділ продажів.</p>
+      </article>
+      <article class="tile tile--kids">
+        <Pic name="kids" alt="Будиночок дитячого клубу Equikids з яскравою вивіскою і білою фігурою коня біля входу" sizes="(min-width: 768px) 30vw, 100vw" />
+        <h3 class="h3">Дитячий клуб Equikids</h3>
+        <p class="muted">Двоповерховий простір із закритим і відкритим майданчиками для активного дозвілля й творчості. Для дітей — і заняття верховою їздою в кінному клубі.</p>
+      </article>
+      <article class="tile tile--type tile--steel">
+        <p class="display" aria-hidden="true">Steel Argument</p>
+        <div>
+          <h3 class="h3">Стрілецький клуб Steel Argument</h3>
+          <p class="muted mt-2">Ще один клуб на території Equides. Подробиці й запис — у відділі продажів.</p>
+          <p class="contact-line mt-2"><span>Тел.:</span> <a href={`tel:${SALES.tel}`}>{SALES.display}</a></p>
+          <FutureLink note="Розділ у розробці">Сторінка клубу</FutureLink>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ActionBar from "../components/ActionBar.astro";
+import Hero from "../components/sections/Hero.astro";
+import Stay from "../components/sections/Stay.astro";
+import Estate from "../components/sections/Estate.astro";
+import Wellness from "../components/sections/Wellness.astro";
+import Riding from "../components/sections/Riding.astro";
+import Golf from "../components/sections/Golf.astro";
+import Leisure from "../components/sections/Leisure.astro";
+import Events from "../components/sections/Events.astro";
+import Practical from "../components/sections/Practical.astro";
+import Contacts from "../components/sections/Contacts.astro";
+import { SALES, EMAIL, SOCIALS, FAQ } from "../data/site";
+
+const title = "Equides Club під Києвом — готель, SPA, кінний клуб і гольф";
+const description =
+  "Заміський клуб у Лісниках, 15 км від Хрещатика: готель Chalet Equides 5*, бунгало біля джерельного озера, SPA, кінний клуб, гольф. Бронювання 050 338 58 58";
+
+const ld = [
+  {
+    "@context": "https://schema.org",
+    "@type": ["Hotel", "LodgingBusiness"],
+    name: "Equides Club",
+    telephone: SALES.displayFull,
+    email: EMAIL,
+    checkinTime: "14:00",
+    checkoutTime: "12:00",
+    petsAllowed: true,
+    priceRange: "від 2 490 грн за добу",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "вул. Вишнева, 36, Новообухівська траса",
+      addressLocality: "с. Лісники",
+      addressRegion: "Київська обл.",
+      addressCountry: "UA",
+    },
+    sameAs: SOCIALS.map((s) => s.url),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Stay />
+  <Estate />
+  <Wellness />
+  <Riding />
+  <Golf />
+  <Leisure />
+  <Events />
+  <Practical />
+  <Contacts />
+  <Fragment slot="footer">
+    <Footer />
+    <ActionBar />
+  </Fragment>
+</Base>

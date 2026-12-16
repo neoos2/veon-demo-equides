@@ -1,0 +1,48 @@
+---
+import { SALES, TELEGRAM, EMAIL, ADDRESS, ADDRESS_NOTE, HOURS, MAPS_URL, PHONES, SOCIALS } from "../../data/site";
+const socials = SOCIALS.filter((s) => s.name !== "Telegram");
+---
+<section id="contacts" class="section light" data-rec="R-006,GA-R005,R-008" aria-labelledby="contacts-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="contacts-title" class="h2">бронювання і контакти</h2>
+      <p class="lead muted">Номер, SPA, урок верхової їзди чи захід — один номер відділу продажів.</p>
+    </div>
+    <div class="contacts__grid">
+      <div class="contacts__main">
+        <p class="note">{SALES.label} · Тел.:</p>
+        <a class="big-phone" href={`tel:${SALES.tel}`} data-rec="R-001,GA-R003,MA-R004">{SALES.displayFull}</a>
+        <div class="channels">
+          <a class="link arrow" href={TELEGRAM} target="_blank" rel="noopener">Telegram: @Equides_Club</a>
+          <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        </div>
+
+        <details class="dept">
+          <summary>Номери напрямів</summary>
+          <ul>
+            {PHONES.map((p) => (
+              <li><span class="muted">{p.label}</span><span>Тел.: <a href={`tel:${p.tel}`}>{p.display}</a></span></li>
+            ))}
+          </ul>
+        </details>
+      </div>
+      <div class="contacts__side">
+        <div class="addr">
+          <p class="note">Адреса</p>
+          <address>{ADDRESS}<br /><span class="muted">{ADDRESS_NOTE}</span></address>
+          <a class="link arrow" href={MAPS_URL} target="_blank" rel="noopener">Маршрут у Google Maps</a>
+        </div>
+        <div class="addr mt-4">
+          <p class="note">Графік</p>
+          <p>Комплекс — {HOURS}<br />Рецепція Chalet Equides — цілодобово</p>
+        </div>
+        <div class="addr mt-4">
+          <p class="note">Соцмережі</p>
+          <ul class="socials">
+            {socials.map((s) => <li><a class="link" href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

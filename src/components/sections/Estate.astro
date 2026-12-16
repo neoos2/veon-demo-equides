@@ -1,0 +1,47 @@
+---
+import Pic from "../Pic.astro";
+// Spots only for objects clearly visible on the client's plan (concept §5, R-011 pending client).
+const places = [
+  { n: "01", to: "stay", name: "Джерельне озеро", sub: "у центрі території", spot: "lake" },
+  { n: "02", to: "stay", name: "Будинки біля води", sub: "бунгало, барнхаус, котедж «Руна»", spot: "houses" },
+  { n: "03", to: "contacts", name: "Літній басейн", sub: "окремий номер — у контактах", spot: "pool" },
+  { n: "04", to: "riding", name: "Манеж і стайня", sub: "кінний клуб", spot: "arena" },
+  { n: "05", to: "stay", name: "Готелі Chalet Equides і Riders", sub: "номери й ресторан" },
+  { n: "06", to: "wellness", name: "Wellness і SPA", sub: "басейн, сауни, хамам" },
+  { n: "07", to: "golf", name: "Гольф-поле й академія", sub: "18 лунок, драйвінг-рейндж" },
+  { n: "08", to: "leisure", name: "Ресторан і дозвілля", sub: "падел, Steel Argument, Equikids" },
+  { n: "09", to: "events", name: "Зали й тераса Lake View", sub: "конференції та весілля" },
+];
+const spots = [
+  { id: "lake", n: "01", x: 39, y: 30 },
+  { id: "houses", n: "02", x: 22, y: 19 },
+  { id: "pool", n: "03", x: 14, y: 34 },
+  { id: "arena", n: "04", x: 71, y: 43 },
+];
+---
+<section id="estate" class="section dark" data-rec="R-005" aria-labelledby="estate-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="estate-title" class="h2">територія на одному плані</h2>
+      <p class="lead muted">Озеро, готелі, манеж, гольф і SPA лежать на одній ділянці. Оберіть місце — план покаже, де воно, а посилання приведе до розділу.</p>
+    </div>
+    <div class="estate__grid">
+      <ol class="places">
+        {places.map((p) => (
+          <li>
+            <a href={`#${p.to}`} data-v={p.n} data-spot={p.spot}>
+              <span class="places__name">{p.name}<small>{p.sub}</small></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <figure class="plan">
+        <Pic name="plan" alt="План-схема території Equides Club: озеро в центрі, будинки на березі, літній басейн, манеж із піщаним покриттям і будівлі клубу" sizes="(min-width: 1024px) 750px, 100vw" />
+        {spots.map((s) => (
+          <span class="spot" data-spot-id={s.id} data-v={s.n} style={`left:${s.x}%;top:${s.y}%`} aria-hidden="true"></span>
+        ))}
+        <figcaption class="note plan__note">План-схема Equides Club. Позначено лише те, що однозначно видно на схемі; решта місць — у списку.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+import Pic from "../Pic.astro";
+import { phone, SERVICE_NOTE } from "../../data/site";
+const p = phone("Wellness");
+---
+<section id="wellness" class="section dark wellness" aria-labelledby="wellness-title">
+  <div class="band" data-reveal>
+    <Pic name="wellness" alt="Зона відпочинку Wellness-центру: шезлонги біля панорамних вікон, свічки й дерев'яні акценти" sizes="100vw" />
+  </div>
+  <div class="wrap svc">
+    <div class="svc__main">
+      <h2 id="wellness-title" class="h2 keep-case">Wellness і SPA</h2>
+      <p class="lead muted">Басейн, сауни й масажі в одному центрі. Працює без вихідних.</p>
+      <ul class="facts mt-4">
+        <li><strong>Басейн і сауни</strong> — фінська сауна й хамам, гідромасаж і пінний масаж у хамамі</li>
+        <li><strong>Масажі й догляд</strong> — процедури для обличчя і тіла, обгортання, оздоровчий масаж</li>
+        <li><strong>Privat zone</strong> для 2–4 гостей — парова кабіна, фінська сауна, крижаний фонтан і душ</li>
+        <li><strong>Тренажерний зал</strong> для гостей центру</li>
+      </ul>
+    </div>
+    <div class="svc__side">
+      <div class="pricebox" data-rec="R-004,GA-R004,MA-R005">
+        <dl>
+          <div><dt>Гостьовий візит</dt><dd><span class="price">від 3 600 грн</span> <small>будні</small> · <span class="price">від 4 200 грн</span> <small>вихідні</small></dd></div>
+          <div><dt>Privat zone, 3 години, до 4 гостей</dt><dd><span class="price">від 6 800 грн</span></dd></div>
+          <div><dt>Класичний масаж, 55 хв</dt><dd><span class="price">від 1 900 грн</span></dd></div>
+        </dl>
+        <p class="note">{SERVICE_NOTE} У готелях діє динамічний тариф.</p>
+        <p class="contact-line"><span>Wellness-центр · Тел.:</span> <a href={`tel:${p.tel}`}>{p.display}</a></p>
+      </div>
+    </div>
+  </div>
+</section>

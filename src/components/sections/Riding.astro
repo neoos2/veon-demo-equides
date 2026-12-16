@@ -1,0 +1,32 @@
+---
+import Pic from "../Pic.astro";
+import { SALES, SERVICE_NOTE } from "../../data/site";
+---
+<section id="riding" class="section light riding" aria-labelledby="riding-title">
+  <div class="wrap riding__grid">
+    <figure class="riding__frame" data-reveal>
+      <Pic name="riding" alt="Вершниця з вороним конем на піщаному манежі ввечері, позаду — трибуни з підсвіткою" sizes="(min-width: 1024px) 413px, 90vw" />
+      <figcaption class="note">Манеж Equides Club увечері</figcaption>
+    </figure>
+    <div class="riding__text">
+      <h2 id="riding-title" class="h2">кінний клуб</h2>
+      <p class="lead muted mt-2">З кінного клубу почався Equides. Власна стайня, манеж і тренери — майстри спорту, які навчають новачків з нуля і готують вершників до змагань.</p>
+      <ul class="facts mt-6">
+          <li><strong>Уроки верхової їзди</strong> для дорослих і дітей</li>
+          <li><strong>Спеціалізація</strong> — конкур і виїздка</li>
+          <li><strong>Урок англійською</strong> мовою</li>
+          <li><strong>Оренда клубного коня</strong> і пансіон для власного</li>
+          <li><strong>Екскурсії на стайню</strong></li>
+        </ul>
+      <div class="pricebox riding__prices mt-4" data-rec="R-004,GA-R004,MA-R005">
+        <dl>
+          <div><dt>Урок, 45 хв</dt><dd><span class="price">від 1 100 грн</span> <small>будні</small> · <span class="price">від 1 400 грн</span> <small>вихідні</small></dd></div>
+          <div><dt>Урок зі спеціалізацією, 45 хв</dt><dd><span class="price">від 1 980 грн</span></dd></div>
+          <div><dt>Оренда коня до 90 см · пансіон (денник)</dt><dd><span class="price">від 44 800 грн</span> <small>на місяць</small> · <span class="price">від 38 850 грн</span> <small>на місяць</small></dd></div>
+        </dl>
+        <p class="note">{SERVICE_NOTE} Уроки — за попереднім записом.</p>
+        <p class="contact-line"><span>Запис · Тел.:</span> <a href={`tel:${SALES.tel}`}>{SALES.displayFull}</a></p>
+      </div>
+    </div>
+  </div>
+</section>

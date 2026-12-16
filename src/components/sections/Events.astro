@@ -1,0 +1,35 @@
+---
+import Pic from "../Pic.astro";
+import { SALES, TELEGRAM } from "../../data/site";
+const venues = [
+  ["Grand Ballroom", "головна конференц-зала"],
+  ["Конференц-клас і клас-трансформер", "для навчань, лекцій і робочих сесій"],
+  ["Літня тераса Lake View", "з видом на джерельне озеро"],
+  ["Галявина для церемоній", "виїзні церемонії просто неба"],
+  ["Локації для весілля", "банкет у ресторані, проживання поруч"],
+];
+---
+<section id="events" class="section light" aria-labelledby="events-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="events-title" class="h2">конференції й весілля</h2>
+      <p class="lead muted">Зали, тераса над озером і галявина — а гості ночують, вечеряють і відпочивають на тій самій території.</p>
+    </div>
+    <div class="events__grid">
+      <div class="events__media" data-reveal>
+        <Pic name="ballroom" class="ev-hall" alt="Зала Grand Ballroom: ряди крісел, сцена з гербом Equides і фіолетове підсвічування стелі" sizes="(min-width: 1024px) 56vw, 100vw" />
+        <Pic name="lakeview" class="ev-lake" alt="Тераса Lake View: засклена зала з накритими столами над водою озера" sizes="(min-width: 1024px) 56vw, 100vw" />
+      </div>
+      <div class="events__text">
+        <ul class="venues">
+          {venues.map(([t, d]) => <li><h3 class="h3">{t}</h3><span class="muted">{d}</span></li>)}
+        </ul>
+        <p class="muted mt-3">У залах — аудіообладнання, мікрофони, проєктори й екрани, швидкий Wi‑Fi.</p>
+        <div class="stay-cta mt-4" data-rec="R-001,GA-R003,MA-R004">
+          <a class="btn btn--ink" href={`tel:${SALES.tel}`}>Обговорити захід: {SALES.display}</a>
+          <a class="link arrow" href={TELEGRAM} target="_blank" rel="noopener">Надіслати бриф у Telegram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
